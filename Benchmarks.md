@@ -294,7 +294,7 @@ Execution time sample std-deviation : 119.679389 µs
 
 ## 2/11/15
 
-(after type-hinting)
+(after type-hinting... not better)
 
 ```
 dave@skeggox [02:52 PM] ~/Code/djy : boot bench
