@@ -291,3 +291,290 @@ Execution time sample std-deviation : 119.679389 µs
    Execution time upper quantile : 11.312083 ms (97.5%)
                    Overhead used : 1.810621 ns
 ```
+
+## 2/11/15
+
+(after type-hinting)
+
+```
+dave@skeggox [02:52 PM] ~/Code/djy : boot bench
+
+Benchmarking char-seq on the source of
+http://www.i18nguy.com/unicode/supplementary-test.html...
+
+WARNING: Final GC required 1.604640093924712 % of runtime
+WARNING: Final GC required 15.201504199965651 % of runtime
+x86_64 Mac OS X 10.9.5 8 cpu(s)
+Java HotSpot(TM) 64-Bit Server VM 25.25-b02
+Runtime arguments:
+Evaluation count : 24 in 6 samples of 4 calls.
+      Execution time sample mean : 31.874641 ms
+             Execution time mean : 31.859356 ms
+Execution time sample std-deviation : 298.352727 µs
+    Execution time std-deviation : 304.723785 µs
+   Execution time lower quantile : 31.511724 ms ( 2.5%)
+   Execution time upper quantile : 32.341095 ms (97.5%)
+                   Overhead used : 1.806516 ns
+
+Found 1 outliers in 6 samples (16.6667 %)
+	low-severe	 1 (16.6667 %)
+ Variance from outliers : 13.8889 % Variance is moderately inflated by outliers
+
+Benchmarking clojure.core/seq on the same text...
+
+WARNING: Final GC required 13.78069275169477 % of runtime
+x86_64 Mac OS X 10.9.5 8 cpu(s)
+Java HotSpot(TM) 64-Bit Server VM 25.25-b02
+Runtime arguments:
+Evaluation count : 3936 in 6 samples of 656 calls.
+      Execution time sample mean : 158.062660 µs
+             Execution time mean : 157.978944 µs
+Execution time sample std-deviation : 2.892831 µs
+    Execution time std-deviation : 3.025474 µs
+   Execution time lower quantile : 154.092965 µs ( 2.5%)
+   Execution time upper quantile : 160.636652 µs (97.5%)
+                   Overhead used : 1.806516 ns
+
+Benchmarking code-point-of on the same text...
+
+WARNING: Final GC required 16.43649602316723 % of runtime
+x86_64 Mac OS X 10.9.5 8 cpu(s)
+Java HotSpot(TM) 64-Bit Server VM 25.25-b02
+Runtime arguments:
+Evaluation count : 408 in 6 samples of 68 calls.
+      Execution time sample mean : 1.528642 ms
+             Execution time mean : 1.528064 ms
+Execution time sample std-deviation : 46.886240 µs
+    Execution time std-deviation : 49.636945 µs
+   Execution time lower quantile : 1.479156 ms ( 2.5%)
+   Execution time upper quantile : 1.584291 ms (97.5%)
+                   Overhead used : 1.806516 ns
+
+Benchmarking char-seq on a string of all BMP characters...
+
+WARNING: Final GC required 7.044636676545661 % of runtime
+x86_64 Mac OS X 10.9.5 8 cpu(s)
+Java HotSpot(TM) 64-Bit Server VM 25.25-b02
+Runtime arguments:
+Evaluation count : 6 in 6 samples of 1 calls.
+      Execution time sample mean : 619.863962 ms
+             Execution time mean : 619.910007 ms
+Execution time sample std-deviation : 14.593065 ms
+    Execution time std-deviation : 15.751497 ms
+   Execution time lower quantile : 602.556869 ms ( 2.5%)
+   Execution time upper quantile : 640.713476 ms (97.5%)
+                   Overhead used : 1.806516 ns
+
+Benchmarking clojure.core/seq on the same text...
+
+WARNING: Final GC required 12.712448379198621 % of runtime
+x86_64 Mac OS X 10.9.5 8 cpu(s)
+Java HotSpot(TM) 64-Bit Server VM 25.25-b02
+Runtime arguments:
+Evaluation count : 864 in 6 samples of 144 calls.
+      Execution time sample mean : 760.553627 µs
+             Execution time mean : 761.169096 µs
+Execution time sample std-deviation : 75.958008 µs
+    Execution time std-deviation : 79.876396 µs
+   Execution time lower quantile : 679.370521 µs ( 2.5%)
+   Execution time upper quantile : 868.764029 µs (97.5%)
+                   Overhead used : 1.806516 ns
+
+Benchmarking code-point-of on the same text...
+
+WARNING: Final GC required 38.78636884031012 % of runtime
+Evaluation count : 84 in 6 samples of 14 calls.
+             Execution time mean : 7.320462 ms
+    Execution time std-deviation : 159.149928 µs
+   Execution time lower quantile : 7.143158 ms ( 2.5%)
+   Execution time upper quantile : 7.478930 ms (97.5%)
+                   Overhead used : 1.806516 ns
+
+Benchmarking char-seq on a string of the first 65,536 supplementary characters...
+
+WARNING: Final GC required 3.6580146430533063 % of runtime
+x86_64 Mac OS X 10.9.5 8 cpu(s)
+Java HotSpot(TM) 64-Bit Server VM 25.25-b02
+Runtime arguments:
+Evaluation count : 6 in 6 samples of 1 calls.
+      Execution time sample mean : 1.291200 sec
+             Execution time mean : 1.291748 sec
+Execution time sample std-deviation : 22.765753 ms
+    Execution time std-deviation : 24.001777 ms
+   Execution time lower quantile : 1.258543 sec ( 2.5%)
+   Execution time upper quantile : 1.318738 sec (97.5%)
+                   Overhead used : 1.806516 ns
+
+Benchmarking clojure.core/seq on the same text...
+
+WARNING: Final GC required 14.67947655626186 % of runtime
+x86_64 Mac OS X 10.9.5 8 cpu(s)
+Java HotSpot(TM) 64-Bit Server VM 25.25-b02
+Runtime arguments:
+Evaluation count : 336 in 6 samples of 56 calls.
+      Execution time sample mean : 1.894574 ms
+             Execution time mean : 1.894574 ms
+Execution time sample std-deviation : 154.212026 µs
+    Execution time std-deviation : 155.563023 µs
+   Execution time lower quantile : 1.786181 ms ( 2.5%)
+   Execution time upper quantile : 2.154741 ms (97.5%)
+                   Overhead used : 1.806516 ns
+
+Found 1 outliers in 6 samples (16.6667 %)
+	low-severe	 1 (16.6667 %)
+ Variance from outliers : 15.5937 % Variance is moderately inflated by outliers
+
+Benchmarking code-point-of on the same text...
+
+WARNING: Final GC required 55.674446187449774 % of runtime
+x86_64 Mac OS X 10.9.5 8 cpu(s)
+Java HotSpot(TM) 64-Bit Server VM 25.25-b02
+Runtime arguments:
+Evaluation count : 42 in 6 samples of 7 calls.
+      Execution time sample mean : 15.359092 ms
+             Execution time mean : 15.357300 ms
+Execution time sample std-deviation : 293.964777 µs
+    Execution time std-deviation : 308.532523 µs
+   Execution time lower quantile : 14.985973 ms ( 2.5%)
+   Execution time upper quantile : 15.627084 ms (97.5%)
+                   Overhead used : 1.806516 ns
+
+Benchmarking char-range for BMP characters...
+
+WARNING: Final GC required 21.20819723479686 % of runtime
+x86_64 Mac OS X 10.9.5 8 cpu(s)
+Java HotSpot(TM) 64-Bit Server VM 25.25-b02
+Runtime arguments:
+Evaluation count : 132 in 6 samples of 22 calls.
+      Execution time sample mean : 4.402281 ms
+             Execution time mean : 4.398016 ms
+Execution time sample std-deviation : 321.166654 µs
+    Execution time std-deviation : 332.396124 µs
+   Execution time lower quantile : 4.126928 ms ( 2.5%)
+   Execution time upper quantile : 4.777776 ms (97.5%)
+                   Overhead used : 1.806516 ns
+
+Benchmarking mapping clojure.core/char over the same range...
+
+WARNING: Final GC required 17.34877486051144 % of runtime
+x86_64 Mac OS X 10.9.5 8 cpu(s)
+Java HotSpot(TM) 64-Bit Server VM 25.25-b02
+Runtime arguments:
+Evaluation count : 228 in 6 samples of 38 calls.
+      Execution time sample mean : 2.695213 ms
+             Execution time mean : 2.694199 ms
+Execution time sample std-deviation : 31.874042 µs
+    Execution time std-deviation : 35.849289 µs
+   Execution time lower quantile : 2.653519 ms ( 2.5%)
+   Execution time upper quantile : 2.737750 ms (97.5%)
+                   Overhead used : 1.806516 ns
+
+Benchmarking char-range for supplementary characters...
+
+WARNING: Final GC required 12.22433361739342 % of runtime
+x86_64 Mac OS X 10.9.5 8 cpu(s)
+Java HotSpot(TM) 64-Bit Server VM 25.25-b02
+Runtime arguments:
+Evaluation count : 6 in 6 samples of 1 calls.
+      Execution time sample mean : 204.765167 ms
+             Execution time mean : 204.971853 ms
+Execution time sample std-deviation : 7.145293 ms
+    Execution time std-deviation : 7.860726 ms
+   Execution time lower quantile : 196.487221 ms ( 2.5%)
+   Execution time upper quantile : 213.760392 ms (97.5%)
+                   Overhead used : 1.806516 ns
+
+Benchmarking the equivalent Java interop for the same range...
+
+WARNING: Final GC required 23.77856065275159 % of runtime
+x86_64 Mac OS X 10.9.5 8 cpu(s)
+Java HotSpot(TM) 64-Bit Server VM 25.25-b02
+Runtime arguments:
+Evaluation count : 60 in 6 samples of 10 calls.
+      Execution time sample mean : 11.509775 ms
+             Execution time mean : 11.535748 ms
+Execution time sample std-deviation : 799.571735 µs
+    Execution time std-deviation : 805.684068 µs
+   Execution time lower quantile : 10.836686 ms ( 2.5%)
+   Execution time upper quantile : 12.787824 ms (97.5%)
+                   Overhead used : 1.806516 ns
+
+Benchmarking conversion of ints to chars with char'...
+
+WARNING: Final GC required 13.925765137351059 % of runtime
+x86_64 Mac OS X 10.9.5 8 cpu(s)
+Java HotSpot(TM) 64-Bit Server VM 25.25-b02
+Runtime arguments:
+Evaluation count : 150 in 6 samples of 25 calls.
+      Execution time sample mean : 4.182055 ms
+             Execution time mean : 4.185061 ms
+Execution time sample std-deviation : 117.179533 µs
+    Execution time std-deviation : 120.491405 µs
+   Execution time lower quantile : 4.062420 ms ( 2.5%)
+   Execution time upper quantile : 4.361727 ms (97.5%)
+                   Overhead used : 1.806516 ns
+
+Benchmarking conversion of BMP ints to chars with char'...
+
+WARNING: Final GC required 13.83341206833254 % of runtime
+x86_64 Mac OS X 10.9.5 8 cpu(s)
+Java HotSpot(TM) 64-Bit Server VM 25.25-b02
+Runtime arguments:
+Evaluation count : 4722 in 6 samples of 787 calls.
+      Execution time sample mean : 128.741393 µs
+             Execution time mean : 128.704895 µs
+Execution time sample std-deviation : 1.227008 µs
+    Execution time std-deviation : 1.346536 µs
+   Execution time lower quantile : 127.175343 µs ( 2.5%)
+   Execution time upper quantile : 130.057795 µs (97.5%)
+                   Overhead used : 1.806516 ns
+
+Benchmarking conversion of BMP ints to chars with clojure.core/char...
+
+WARNING: Final GC required 13.51382019319702 % of runtime
+x86_64 Mac OS X 10.9.5 8 cpu(s)
+Java HotSpot(TM) 64-Bit Server VM 25.25-b02
+Runtime arguments:
+Evaluation count : 6120 in 6 samples of 1020 calls.
+      Execution time sample mean : 103.004487 µs
+             Execution time mean : 102.921367 µs
+Execution time sample std-deviation : 3.101822 µs
+    Execution time std-deviation : 3.481237 µs
+   Execution time lower quantile : 98.236503 µs ( 2.5%)
+   Execution time upper quantile : 106.851755 µs (97.5%)
+                   Overhead used : 1.806516 ns
+
+Benchmarking conversion of supplementary ints to chars with char'...
+
+WARNING: Final GC required 13.999098553444261 % of runtime
+x86_64 Mac OS X 10.9.5 8 cpu(s)
+Java HotSpot(TM) 64-Bit Server VM 25.25-b02
+Runtime arguments:
+Evaluation count : 138 in 6 samples of 23 calls.
+      Execution time sample mean : 4.485962 ms
+             Execution time mean : 4.485962 ms
+Execution time sample std-deviation : 131.986290 µs
+    Execution time std-deviation : 134.462379 µs
+   Execution time lower quantile : 4.394554 ms ( 2.5%)
+   Execution time upper quantile : 4.710859 ms (97.5%)
+                   Overhead used : 1.806516 ns
+
+Found 1 outliers in 6 samples (16.6667 %)
+	low-severe	 1 (16.6667 %)
+ Variance from outliers : 13.8889 % Variance is moderately inflated by outliers
+
+Benchmarking conversion of supplementary ints to chars with Java inter-op...
+
+WARNING: Final GC required 14.107032888364222 % of runtime
+x86_64 Mac OS X 10.9.5 8 cpu(s)
+Java HotSpot(TM) 64-Bit Server VM 25.25-b02
+Runtime arguments:
+Evaluation count : 2238 in 6 samples of 373 calls.
+      Execution time sample mean : 279.522805 µs
+             Execution time mean : 279.632822 µs
+Execution time sample std-deviation : 12.947041 µs
+    Execution time std-deviation : 13.666049 µs
+   Execution time lower quantile : 267.538938 µs ( 2.5%)
+   Execution time upper quantile : 295.326670 µs (97.5%)
+                   Overhead used : 1.806516 ns
+```
